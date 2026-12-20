@@ -82,7 +82,7 @@ struct BenchWriter: CallerAsyncWriter {
 /// the router sees it. Measuring the router without it measured most of the path and called it all of it.
 func courierRouter() -> some HTTPServerRequestHandler<BenchRequestContext, BenchReader, BenchResponseSender> {
     var builder = TrieRouteBuilder<
-        WireMVCContext<BenchRequestContext>, BenchReader, BenchResponseSender
+        WireMVCContext<BenchRequestContext>, WireMVCRequestReader<BenchReader>, BenchResponseSender
     >()
     builder.register(method: .get, path: SharedRoute.path) { _, _, parameters, _, responseSender in
         let value = parameters[SharedRoute.template].map(String.init) ?? "<none>"
@@ -103,7 +103,7 @@ func courierHeadersRouter() -> some HTTPServerRequestHandler<
     BenchRequestContext, BenchReader, BenchResponseSender
 > {
     var builder = TrieRouteBuilder<
-        WireMVCContext<BenchRequestContext>, BenchReader, BenchResponseSender
+        WireMVCContext<BenchRequestContext>, WireMVCRequestReader<BenchReader>, BenchResponseSender
     >()
     builder.register(method: .get, path: SharedRoute.path) { _, context, parameters, _, responseSender in
         let contents = context.takeContents()
@@ -142,7 +142,7 @@ func typedRouter(
     BenchRequestContext, BenchReader, BenchResponseSender
 > {
     var builder = TrieRouteBuilder<
-        WireMVCContext<BenchRequestContext>, BenchReader, BenchResponseSender
+        WireMVCContext<BenchRequestContext>, WireMVCRequestReader<BenchReader>, BenchResponseSender
     >()
     builder.register(method: .get, path: SharedRoute.path) { _, context, parameters, _, responseSender in
         let value = parameters[SharedRoute.template].map(String.init) ?? "<none>"
