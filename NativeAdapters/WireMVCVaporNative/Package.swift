@@ -12,19 +12,19 @@ import PackageDescription
 // since Vapor's own cost centre is the `async`/`EventLoopFuture` boundary rather than body conversion.
 let package = Package(
     name: "wire-mvc-vapor-native",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS(.v27)],
     products: [
         .library(name: "WireMVCVaporNative", targets: ["WireMVCVaporNative"])
     ],
     dependencies: [
         .package(url: "https://github.com/swift-wire/wire-mvc.git", branch: "main"),
         .package(url: "https://github.com/vapor/vapor.git", from: "4.115.0"),
-        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.3.1")),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.6.0"),
-        .package(url: "https://github.com/apple/swift-collections.git", from: "1.6.0"),
+        .package(url: "https://github.com/apple/swift-collections.git", from: "1.7.6"),
         .package(
             url: "https://github.com/apple/swift-async-algorithms.git",
-            exact: "1.1.5",
+            exact: "1.1.7",
             traits: ["UnstableAsyncStreaming"]
         ),
     ],
